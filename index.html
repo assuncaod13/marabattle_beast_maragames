@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MARABattle — BEAST MARAGAMES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-input: #0b101d;
+      --border: #1f2937;
+      --border-glow: rgba(0, 245, 212, 0.35);
+      --cyan: #00f5d4;
+      --cyan-dim: rgba(0, 245, 212, 0.14);
+      --purple: #8b5cf6;
+      --purple-dim: rgba(139, 92, 246, 0.16);
+      --gold: #fbbf24;
+      --gold-dim: rgba(251, 191, 36, 0.16);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.16);
+      --success: #10b981;
+      --success-dim: rgba(16, 185, 129, 0.16);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 245, 212, 0.08), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.09), transparent 32%);
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    button, input, select, textarea {
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: linear-gradient(180deg, #131c31 0%, #0f1626 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 2px solid var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title span.main {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand-title span.main b {
+      color: var(--cyan);
+    }
+
+    .org-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--purple-dim);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #c4b5fd;
+      text-transform: uppercase;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .status-dot.locked {
+      color: var(--gold);
+    }
+
+    .status-dot.finished {
+      color: var(--purple);
+    }
+
+    .cloud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .cloud-badge.online {
+      background: var(--success-dim);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .inline-meta {
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .editable-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .editable-line:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .editable-line .edit-icon {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+
+    .tournament-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .meta-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .inline-input {
+      background: var(--bg-input);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      padding: 5px 10px;
+      border-radius: 6px;
+      outline: none;
+      min-width: 220px;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #0a0f1c;
+      padding: 6px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      background: var(--cyan);
+      color: #041311;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+    }
+
+    /* CARDS & LAYOUT */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PILLS */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-cyan {
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 245, 212, 0.38);
+      color: var(--cyan);
+    }
+
+    .pill-purple {
+      background: var(--purple-dim);
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      color: #ddd6fe;
+    }
+
+    .pill-dark {
+      background: #1a2336;
+      border: 1px solid #2b364d;
+      color: #e5e7eb;
+    }
+
+    .pill-gold {
+      background: var(--gold-dim);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    /* STAT BOXES */
+    .stats-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: #0c1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .stat-box.purple .num {
+      color: #a78bfa;
+    }
+
+    .stat-box .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* FORMS */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d1d5db;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid #263147;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* INVITE FRIEND BOX */
+    .invite-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 245, 212, 0.07));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .invite-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #041411;
+      box-shadow: 0 4px 14px rgba(0, 245, 212, 0.25);
+    }
+
+    .btn-cyan:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #10b981;
+      color: #03150e;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1f1400;
+    }
+
+    .btn-danger {
+      background: var(--danger-dim);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: #172033;
+      border-color: #29354d;
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* GAME PRESET GRID */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .game-chip {
+      background: #0d1424;
+      border: 1px solid #243047;
+      border-radius: 11px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: #e5e7eb;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .game-chip:hover {
+      border-color: var(--cyan);
+    }
+
+    .game-chip.selected {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.2);
+    }
+
+    .game-chip .g-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+    }
+
+    .game-chip .g-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .game-chip .g-tag {
+      font-size: 10px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* CALCULATOR ALERT */
+    .calc-banner {
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .calc-banner.ok {
+      background: var(--success-dim);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .calc-banner.warn {
+      background: var(--gold-dim);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .calc-banner.danger {
+      background: var(--danger-dim);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* PLAYER LIST */
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      background: #0d1424;
+      border: 1px solid #1f2a40;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-item.highlight {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: #061018;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-contact {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* BRACKETS & MATCHES */
+    .bracket-section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .bracket-section-title.losers {
+      color: #f87171;
+    }
+
+    .bracket-section-title.grand {
+      color: var(--gold);
+    }
+
+    .rounds-scroller {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .round-col {
+      min-width: 295px;
+      max-width: 325px;
+      flex-shrink: 0;
+      background: #0c1220;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .round-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .round-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .format-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--purple-dim);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      white-space: nowrap;
+    }
+
+    .format-tag.md3 {
+      background: var(--gold-dim);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid #263248;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .match-card.live-call {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+    }
+
+    .match-card.done {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #0b101d;
+      margin-bottom: 5px;
+      border: 1px solid transparent;
+    }
+
+    .match-row.winner {
+      border-color: rgba(0, 245, 212, 0.5);
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .match-row .p-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f3f4f6;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .match-row.bye .p-label {
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .score-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .score-input {
+      width: 50px !important;
+      padding: 4px 5px !important;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 13px !important;
+    }
+
+    .pen-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .penalty-box {
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+
+    .penalty-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-transform: uppercase;
+    }
+
+    .penalty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .penalty-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #0b101d;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #263147;
+    }
+
+    .penalty-field span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e5e7eb;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score-val {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--cyan);
+      min-width: 22px;
+      text-align: right;
+    }
+
+    .match-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* GROUP TABLES */
+    .group-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .group-table th, .group-table td {
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .group-table th:first-child, .group-table td:first-child {
+      text-align: left;
+    }
+
+    .group-table tr.qualify td:first-child {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* PODIUM */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-card {
+      background: #0d1424;
+      border: 1px solid #2b364d;
+      border-radius: 13px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .podium-card.first {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.14), #0d1424);
+    }
+
+    .podium-card.second {
+      border-color: #94a3b8;
+    }
+
+    .podium-card.third {
+      border-color: #d97706;
+    }
+
+    /* LIVE CALL BANNER */
+    .arena-call-banner {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.2); }
+      50% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.45); }
+    }
+
+    /* TELAO MODE */
+    .telao-wrap {
+      background: #060911;
+      border: 1px solid #26334d;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .telao-grid {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .telao-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #090d16;
+    }
+
+    .qr-canvas-wrap {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 196px;
+      min-height: 196px;
+    }
+
+    .qr-canvas-wrap img,
+    .qr-canvas-wrap canvas,
+    .qr-canvas-wrap svg {
+      display: block !important;
+      margin: 0 auto;
+    }
+
+    .qr-url-preview {
+      font-size: 10px;
+      color: #4b5563;
+      word-break: break-all;
+      text-align: center;
+      margin-top: 6px;
+      max-width: 220px;
+      font-family: monospace;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .rules-box {
+      background: #0b101d;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #e5e7eb;
+      white-space: pre-line;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #111827;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      z-index: 12000;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #161f33;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-badge">MB</div>
+          <div>
+            <div class="brand-title">
+              <span class="main">MARA<b>Battle</b></span>
+              <span class="org-pill">BEAST MARAGAMES</span>
+            </div>
+            <div class="status-row">
+              <span id="headerStatusDot" class="status-dot">Inscrições Abertas</span>
+              <span id="cloudStatusBadge" class="cloud-badge">● Local</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openQrModal()">📱 QR Code</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="copyPlayerLink()">🔗 Link Competidor</button>
+        </div>
+      </div>
+
+      <div class="inline-meta">
+        <div id="editTitleWrap" class="editable-line" onclick="startInlineEdit('title')">
+          <span id="displayTitle" class="tournament-name">BEAST MARAGAMES — Torneio Oficial</span>
+          <span class="edit-icon">✎</span>
+        </div>
+        <div id="editVenueWrap" class="editable-line" onclick="startInlineEdit('venue')">
+          <span class="meta-sub">📍 <span id="displayVenue">Golden Shopping — Praça de Alimentação</span></span>
+          <span class="edit-icon">✎</span>
+        </div>
+        <div id="editDateWrap" class="editable-line" onclick="startInlineEdit('date')">
+          <span class="meta-sub">🗓️ <span id="displayDate">Sábado • 14:00</span></span>
+          <span class="edit-icon">✎</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button type="button" id="tabPlayer" class="nav-btn active" onclick="switchView('player')">🎮 Competidor</button>
+        <button type="button" id="tabAdmin" class="nav-btn" onclick="requestAdminView()">🔒 Painel ADM</button>
+        <button type="button" id="tabTelao" class="nav-btn" onclick="switchView('telao')">📺 Modo Telão</button>
+      </nav>
+    </header>
+
+    <!-- LIVE CALL BANNER -->
+    <div id="liveCallBanner" class="arena-call-banner hidden">
+      <div>
+        <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase;">📢 Chamada na Arena</div>
+        <div id="liveCallText" style="font-size:16px; font-weight:800; color:#fff; margin-top:2px;"></div>
+      </div>
+      <span id="liveCallStation" class="pill pill-gold">Estação 1</span>
+    </div>
+
+    <!-- VIEW: COMPETIDOR -->
+    <main id="viewPlayer">
+      <section class="card">
+        <div class="pill-row">
+          <span id="playerGamePill" class="pill pill-cyan">🥊 Street Fighter 6</span>
+          <span id="playerFormatPill" class="pill pill-purple">Eliminação Simples (Mata-Mata)</span>
+          <span id="playerPlatformPill" class="pill pill-dark">Presencial • PS5 / PC</span>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div id="statPlayersCount" class="num">0</div>
+            <div class="lbl">Inscritos</div>
+          </div>
+          <div class="stat-box purple">
+            <div id="statMatchesCount" class="num">0</div>
+            <div class="lbl">Partidas</div>
+          </div>
+          <div class="stat-box">
+            <div id="statStationCount" class="num">2</div>
+            <div class="lbl">Estações</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSCRIÇÃO -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">✍️ Inscrição de Competidor</div>
+          <span id="regBadge" class="pill pill-cyan">● ABERTA</span>
+        </div>
+
+        <div id="regLockReason" class="calc-banner warn hidden" style="margin-bottom:12px;"></div>
+
+        <form id="playerRegForm" onsubmit="handlePlayerRegister(event)">
+          <div class="grid-2">
+            <div class="field">
+              <label for="regNickname">Seu Nome ou Nickname / Tag *</label>
+              <input id="regNickname" type="text" placeholder="Ex: RyuMaraba / Ana_Gamer" required />
+            </div>
+            <div class="field">
+              <label for="regContact">Seu WhatsApp / Discord</label>
+              <input id="regContact" type="text" placeholder="(98) 99999-0000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="regPhoto">Sua Foto / Avatar (opcional)</label>
+            <input id="regPhoto" type="file" accept="image/*" />
+          </div>
+
+          <button id="regSubmitBtn" type="submit" class="btn btn-cyan btn-block">Confirmar Minha Inscrição</button>
+        </form>
+
+        <!-- INDICAR AMIGO VIA WHATSAPP -->
+        <div class="invite-box" style="margin-top:14px; margin-bottom:0;">
+          <div class="invite-title">📲 Indicar um Amigo pelo WhatsApp</div>
+          <div style="font-size:12px; color:#d1d5db; margin-bottom:8px;">
+            Envie o link direto da inscrição sincronizada para o WhatsApp do seu amigo preencher os dados dele:
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="inviteFriendWhatsapp" type="tel" placeholder="WhatsApp do amigo: (98) 99999-0000" style="flex:1; min-width:190px;" />
+            <button id="inviteFriendBtn" type="button" class="btn btn-whatsapp" onclick="sendFriendWhatsappInvite()">Enviar Link no WhatsApp</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUSCA & LISTA DE INSCRITOS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">👥 Competidores Inscritos (<span id="listPlayersCount">0</span>)</div>
+          <input id="searchPlayerInput" type="text" placeholder="Buscar nickname..." style="max-width:230px;" oninput="renderAll()" />
+        </div>
+        <div id="playerDirectoryList" class="player-list"></div>
+      </section>
+
+      <!-- REGULAMENTO -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📜 Regulamento da Modalidade</div>
+          <span id="rulesFormatTag" class="pill pill-purple">Mata-Mata</span>
+        </div>
+        <div id="playerRulesDisplay" class="rules-box"></div>
+      </section>
+
+      <!-- CHAVES / CONFRONTOS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">⚔️ Chaves & Confrontos</div>
+        </div>
+        <div id="playerBracketArea"></div>
+      </section>
+    </main>
+
+    <!-- VIEW: PAINEL ADM -->
+    <main id="viewAdmin" class="hidden">
+      <!-- PERFIL & SEGURANÇA ADM -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🛡️ Perfil & Segurança do Administrador</div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="lockAdmin()">Sair do ADM</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="admNameInput">Nome do ADM Responsável</label>
+            <input id="admNameInput" type="text" placeholder="Ex: Jadiel Assunção" onchange="saveAdminProfile()" />
+          </div>
+          <div class="field">
+            <label for="admNewPass">Nova Senha / PIN</label>
+            <input id="admNewPass" type="password" placeholder="Nova senha" />
+          </div>
+          <div class="field">
+            <label for="admConfirmPass">Confirmar Nova Senha</label>
+            <input id="admConfirmPass" type="password" placeholder="Confirmar senha" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan btn-sm" onclick="updateAdminPassword()">Salvar Perfil & Senha</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetDefaultPassword()">Restaurar Padrão (1234)</button>
+        </div>
+      </section>
+
+      <!-- SINCRONIZAÇÃO NA NUVEM (FIREBASE) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">☁️ Sincronização na Nuvem (Tempo Real)</div>
+          <span id="cloudCardStatus" class="pill pill-dark">Offline (Local)</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="firebaseDbUrl">Firebase Database URL (ou cole o firebaseConfig)</label>
+            <input id="firebaseDbUrl" type="text" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+          </div>
+          <div class="field">
+            <label for="firebaseRoomId">Código da Sala / Torneio</label>
+            <input id="firebaseRoomId" type="text" placeholder="mara-arena-1" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan btn-sm" onclick="connectFirebaseCloud()">Conectar Nuvem</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pushCloudState(true)">Forçar Envio Agora</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="disconnectFirebaseCloud()">Desconectar</button>
+        </div>
+      </section>
+
+      <!-- JOGO, PLATAFORMA & FORMATO -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🕹️ Jogo, Plataforma & Formato</div>
+          <button type="button" class="btn btn-purple btn-sm" onclick="loadDemoTournament()">⚡ Carregar Exemplo (8 Jogadores)</button>
+        </div>
+
+        <div id="gamePresetsGrid" class="game-grid"></div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="admGameName">Nome do Jogo</label>
+            <input id="admGameName" type="text" oninput="handleCustomGameInput(this.value)" />
+          </div>
+
+          <div class="field">
+            <label for="admPlatformSelect">Plataforma</label>
+            <select id="admPlatformSelect" onchange="handlePlatformSelect(this.value)">
+              <option value="PlayStation 5 (PS5)">PlayStation 5 (PS5)</option>
+              <option value="PlayStation 4 (PS4)">PlayStation 4 (PS4)</option>
+              <option value="Xbox Series X|S">Xbox Series X|S</option>
+              <option value="Xbox One S">Xbox One S</option>
+              <option value="Nintendo Switch">Nintendo Switch</option>
+              <option value="PC">PC</option>
+              <option value="Mobile (Android / iOS)">Mobile (Android / iOS)</option>
+              <option value="Multiplataforma (Crossplay)">Multiplataforma (Crossplay)</option>
+              <option value="PS5 / PC">PS5 / PC</option>
+              <option value="Outra">Outra Plataforma...</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="admEventMode">Modo de Operação</label>
+            <select id="admEventMode" onchange="updateSetting('eventMode', this.value)">
+              <option value="Presencial">Presencial</option>
+              <option value="Online">Online</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customPlatformWrap" class="field hidden">
+          <label for="admCustomPlatform">Digite a Plataforma Personalizada</label>
+          <input id="admCustomPlatform" type="text" placeholder="Ex: Arcade Stick / PS2" oninput="updateCustomPlatform(this.value)" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="admFormatSelect">Formato das Chaves</label>
+            <select id="admFormatSelect" onchange="handleFormatChange(this.value)">
+              <option value="single">Eliminação Simples (Mata-Mata)</option>
+              <option value="double">Dupla Eliminação (Winners + Losers)</option>
+              <option value="groups">Fase de Grupos + Mata-Mata</option>
+              <option value="ranking">Ranking por Rodadas / Pontos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label style="display:flex; align-items:center; gap:8px; margin-top:26px; cursor:pointer;">
+              <input id="admThirdPlace" type="checkbox" style="width:auto;" checked onchange="updateSetting('thirdPlace', this.checked)" />
+              Incluir Disputa de 3º Lugar
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="admRulesText">Regulamento do Torneio (Editável)</label>
+          <textarea id="admRulesText" oninput="updateSetting('rules', this.value)"></textarea>
+        </div>
+      </section>
+
+      <!-- CALCULADORA REATIVA DE CAPACIDADE -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">⏱️ Calculadora Reativa de Capacidade & Limite de Vagas</div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="calcHours">Duração do Evento (Horas)</label>
+            <input id="calcHours" type="number" step="0.5" min="0.5" max="24" value="4" oninput="recalcCapacity(true)" />
+          </div>
+          <div class="field">
+            <label for="calcStations">Estações / Consoles Simultâneos</label>
+            <input id="calcStations" type="number" min="1" max="32" value="2" oninput="recalcCapacity(true)" />
+          </div>
+          <div class="field">
+            <label for="calcMinutes">Tempo Médio por Partida (Min)</label>
+            <input id="calcMinutes" type="number" min="2" max="90" value="10" oninput="recalcCapacity(true)" />
+          </div>
+        </div>
+        <div id="calcBanner" class="calc-banner ok"></div>
+      </section>
+
+      <!-- GESTÃO DE INSCRITOS & ENCAIXE EM BYE -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Inscritos, Vagas BYE & Importação</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="toggleRegBtn" class="btn btn-gold btn-sm" onclick="toggleRegistrationLock()">Bloquear Inscrições</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllPlayers()">Limpar Lista</button>
+          </div>
+        </div>
+
+        <div id="byeStatusBanner" class="calc-banner ok hidden" style="margin-bottom:12px;"></div>
+
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label for="admAddSingle">Adicionar Competidor / Encaixar em Vaga BYE (Exclusivo ADM)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="admAddSingle" type="text" placeholder="Nickname do jogador" onkeydown="if(event.key==='Enter'){event.preventDefault();adminAddSinglePlayer();}" />
+                <button type="button" class="btn btn-cyan" onclick="adminAddSinglePlayer()">Adicionar / Encaixar</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="admBatchInput">Importar em Lote (1 por linha ou CSV)</label>
+              <textarea id="admBatchInput" style="min-height:68px;" placeholder="Jogador 1&#10;Jogador 2&#10;Jogador 3"></textarea>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="importBatchPlayers()">Importar Lista</button>
+          </div>
+        </div>
+
+        <div id="adminPlayersList" class="player-list" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- CONTROLE DE CHAVES & PARTIDAS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🏆 Controle de Chaves & Placares</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan" onclick="generateTournament()">⚔️ Gerar Chaves / Iniciar Torneio</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetTournamentBracket()">Resetar Chaves</button>
+          </div>
+        </div>
+
+        <div id="adminBracketArea"></div>
+      </section>
+    </main>
+
+    <!-- VIEW: MODO TELÃO -->
+    <main id="viewTelao" class="hidden">
+      <section class="telao-wrap">
+        <div class="card-header">
+          <div>
+            <span class="pill pill-cyan" id="telaoGamePill">Street Fighter 6</span>
+            <span class="pill pill-purple" id="telaoFormatPill">Eliminação Simples</span>
+            <span class="pill pill-dark" id="telaoPlatformPill">Presencial • PS5 / PC</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
+        </div>
+
+        <div class="telao-grid">
+          <div>
+            <div id="telaoPodiumArea"></div>
+            <div id="telaoBracketArea"></div>
+          </div>
+
+          <aside class="qr-box">
+            <div id="telaoQrContainer" class="qr-canvas-wrap"></div>
+            <div style="font-family:'Orbitron',sans-serif; font-weight:800; font-size:13px; margin-top:8px; text-align:center;">
+              ESCANEIE PARA ENTRAR
+            </div>
+            <div id="telaoRoomLabel" style="font-size:11px; color:#4b5563; margin-top:2px; font-weight:700;"></div>
+            <div id="telaoUrlPreview" class="qr-url-preview"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>MARABattle</strong> • BEAST MARAGAMES • ADM: <span id="footerAdmName">Organização Oficial</span>
+    </footer>
+  </div>
+
+  <!-- MODAL SENHA ADM -->
+  <div id="adminAuthModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('adminAuthModal')">
+    <div class="modal-box">
+      <div class="card-title" style="margin-bottom:12px;">🔒 Acesso Painel ADM</div>
+      <div class="field">
+        <label for="adminPassInput">Senha do Administrador</label>
+        <div style="display:flex; gap:6px;">
+          <input id="adminPassInput" type="password" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPass()" />
+          <button type="button" class="btn btn-ghost btn-sm" onclick="togglePassVisibility('adminPassInput')">👁️</button>
+        </div>
+      </div>
+      <div id="defaultPassHint" style="font-size:12px; color:var(--cyan); margin-bottom:10px;">Senha padrão inicial: 1234</div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('adminAuthModal')">Cancelar</button>
+        <button type="button" class="btn btn-cyan" onclick="verifyAdminPass()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QR CODE -->
+  <div id="qrModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('qrModal')">
+    <div class="modal-box" style="text-align:center;">
+      <div class="card-title" style="justify-content:center; margin-bottom:12px;">📱 Acesso do Competidor</div>
+      <div class="qr-box" style="margin:0 auto 12px; width:fit-content;">
+        <div id="modalQrContainer" class="qr-canvas-wrap"></div>
+        <div id="modalUrlPreview" class="qr-url-preview"></div>
+      </div>
+      <div id="localUrlWarning" class="calc-banner warn hidden" style="margin-bottom:12px; text-align:left; font-size:11px;">
+        ⚠️ Você está abrindo o arquivo localmente. Ao publicar no GitHub Pages, o QR Code funcionará em qualquer celular.
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button type="button" class="btn btn-cyan btn-sm" onclick="copyPlayerLink()">Copiar Link</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('qrModal')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'marabattle_beast_state_v6';
+    const AUTH_KEY = 'marabattle_adm_auth_v6';
+    const CLOUD_CFG_KEY = 'marabattle_cloud_cfg_v6';
+
+    const GAME_PRESETS = [
+      {
+        id: 'sf6',
+        name: 'Street Fighter 6',
+        icon: '🥊',
+        category: 'fighting',
+        platform: 'PS5 / PC',
+        format: 'double',
+        minutes: 8,
+        keywords: ['street', 'sf6', 'fighter']
+      },
+      {
+        id: 'kof',
+        name: 'The King of Fighters XV',
+        icon: '🔥',
+        category: 'fighting',
+        platform: 'PlayStation 5 (PS5)',
+        format: 'double',
+        minutes: 9,
+        keywords: ['king', 'kof', 'fighters']
+      },
+      {
+        id: 'eafc',
+        name: 'EA Sports FC 26',
+        icon: '⚽',
+        category: 'football',
+        platform: 'PlayStation 5 (PS5)',
+        format: 'groups',
+        minutes: 14,
+        keywords: ['ea', 'fc', 'fifa', 'sports']
+      },
+      {
+        id: 'efootball',
+        name: 'eFootball',
+        icon: '🏟️',
+        category: 'football',
+        platform: 'PlayStation 5 (PS5)',
+        format: 'groups',
+        minutes: 12,
+        keywords: ['efootball', 'pes', 'konami']
+      },
+      {
+        id: 'mk8',
+        name: 'Mario Kart 8 Deluxe',
+        icon: '🏎️',
+        category: 'racing',
+        platform: 'Nintendo Switch',
+        format: 'ranking',
+        minutes: 12,
+        keywords: ['mario', 'kart', 'corrida']
+      },
+      {
+        id: 'justdance',
+        name: 'Just Dance',
+        icon: '💃',
+        category: 'rhythm',
+        platform: 'PlayStation 4 (PS4)',
+        format: 'ranking',
+        minutes: 6,
+        keywords: ['just', 'dance', 'dança']
+      },
+      {
+        id: 'freefire',
+        name: 'Free Fire',
+        icon: '🔫',
+        category: 'mobile',
+        platform: 'Mobile (Android / iOS)',
+        format: 'ranking',
+        minutes: 15,
+        keywords: ['free', 'fire', 'ff', 'mobile']
+      },
+      {
+        id: 'guitarhero',
+        name: 'Guitar Hero',
+        icon: '🎸',
+        category: 'rhythm',
+        platform: 'PlayStation 4 (PS4)',
+        format: 'single',
+        minutes: 7,
+        keywords: ['guitar', 'hero', 'rock']
+      },
+      {
+        id: 'custom',
+        name: 'Outro Jogo',
+        icon: '🎮',
+        category: 'general',
+        platform: 'Multiplataforma (Crossplay)',
+        format: 'single',
+        minutes: 10,
+        keywords: []
+      }
+    ];
+
+    function getDynamicRules(category, format) {
+      if (category === 'fighting') {
+        if (format === 'single') {
+          return [
+            '• Modalidade: Jogo de Luta — Eliminação Simples (Mata-Mata)',
+            '• Preliminares até Quartas de Final: MD1 (1 partida decisiva)',
+            '• Semifinal, Final e Disputa de 3º Lugar: MD3 (Melhor de 3 partidas)',
+            '• Rounds: 3 rounds de 99 segundos por partida',
+            '• Pausa durante a luta acarreta perda do round atual',
+            '• Tolerância máxima de chamada na arena: 3 minutos'
+          ].join('\n');
+        }
+        return [
+          '• Modalidade: Jogo de Luta — Dupla Eliminação (Winners + Losers)',
+          '• Chave dos Campeões (Winners) e Chave dos Perdedores (Losers): MD3',
+          '• Grand Final: MD3 com Bracket Reset caso o campeão da Losers vença a 1ª série',
+          '• Rounds: 3 rounds de 99 segundos • Perdedor pode trocar de personagem',
+          '• Tolerância máxima de chamada na arena: 3 minutos'
+        ].join('\n');
+      }
+
+      if (category === 'football') {
+        if (format === 'groups') {
+          return [
+            '• Modalidade: Futebol Digital — Fase de Grupos + Mata-Mata',
+            '• Fase de Grupos: Pontos corridos (Vitória = 3 pts | Empate = 1 pt | Derrota = 0 pts)',
+            '• Critérios de desempate: 1º Pontos | 2º Saldo de Gols | 3º Gols Pró | 4º Confronto Direto',
+            '• Classificam-se os 2 melhores de cada grupo para o Mata-Mata',
+            '• Mata-Mata (Quartas, Semi, 3º Lugar e Final): Jogo único + Prorrogação + Pênaltis',
+            '• Tempo de partida: 6 minutos por tempo • Proibido pausar com a bola rolando'
+          ].join('\n');
+        }
+        return [
+          '• Modalidade: Futebol Digital — Eliminação Simples (Mata-Mata Direto)',
+          '• Confrontos eliminatórios em partida única (6 minutos por tempo)',
+          '• Empate no tempo normal: Prorrogação + Disputa de Pênaltis obrigatória',
+          '• Proibido pausar com a bola rolando (pausa permitida apenas com bola parada)',
+          '• Tolerância máxima de chamada na estação: 3 minutos'
+        ].join('\n');
+      }
+
+      if (category === 'racing') {
+        return [
+          '• Grand Prix com 4 pistas (150cc) • Pontuação acumulada por corrida',
+          '• Avançam os 2 melhores pontuadores de cada bateria para a fase seguinte',
+          '• Controles padrão da estação ou controle próprio verificado pela organização'
+        ].join('\n');
+      }
+
+      if (category === 'rhythm') {
+        return [
+          '• Disputa por maior pontuação oficial registrada na tela ao fim da música',
+          '• Seleção de música por sorteio ou escolha alternada conforme fase do torneio',
+          '• Em caso de empate exato na pontuação, realiza-se música extra de desempate'
+        ].join('\n');
+      }
+
+      if (category === 'mobile') {
+        return [
+          '• Sala personalizada oficial • Pontuação por colocação + abates (kills)',
+          '• Proibido uso de emuladores, macros ou aplicativos de terceiros',
+          '• Jogador deve estar conectado e pronto 5 minutos antes do início da queda'
+        ].join('\n');
+      }
+
+      return [
+        '• Partidas oficiais supervisionadas pela equipe BEAST MARAGAMES',
+        '• Tolerância máxima de 3 minutos após a chamada no telão',
+        '• Decisões técnicas da arbitragem são soberanas durante o evento'
+      ].join('\n');
+    }
+
+    const DEFAULT_STATE = {
+      title: 'BEAST MARAGAMES — Torneio Oficial',
+      venue: 'Golden Shopping — Praça de Alimentação',
+      date: 'Sábado • 14:00',
+      gameId: 'sf6',
+      gameName: 'Street Fighter 6',
+      gameCategory: 'fighting',
+      platform: 'PS5 / PC',
+      customPlatform: '',
+      eventMode: 'Presencial',
+      format: 'single',
+      thirdPlace: true,
+      rules: getDynamicRules('fighting', 'single'),
+      hours: 4,
+      stations: 2,
+      minutes: 8,
+      registrationLocked: false,
+      started: false,
+      players: [],
+      matches: [],
+      groups: [],
+      liveCall: null,
+      updatedAt: Date.now()
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    let adminAuth = {
+      name: 'Organização Oficial',
+      password: '1234',
+      isCustomPassword: false
+    };
+
+    let cloudCfg = {
+      dbUrl: '',
+      roomId: 'mara-arena-1',
+      connected: false
+    };
+
+    let isAdminUnlocked = false;
+    let currentView = 'player';
+    let cloudPollTimer = null;
+    let isApplyingRemote = false;
+
+    function sanitizeState(raw) {
+      const merged = { ...DEFAULT_STATE, ...(raw && typeof raw === 'object' ? raw : {}) };
+      if (!Array.isArray(merged.players)) merged.players = [];
+      if (!Array.isArray(merged.matches)) merged.matches = [];
+      if (!Array.isArray(merged.groups)) merged.groups = [];
+      merged.matches = merged.matches.map((m) => ({
+        scoreA: 0,
+        scoreB: 0,
+        penA: 0,
+        penB: 0,
+        hasPenalties: false,
+        completed: false,
+        winnerId: null,
+        ...m
+      }));
+      return merged;
+    }
+
+    function loadLocalData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = sanitizeState(JSON.parse(saved));
+      } catch (e) {
+        state = sanitizeState({});
+      }
+
+      try {
+        const savedAuth = localStorage.getItem(AUTH_KEY);
+        if (savedAuth) adminAuth = { ...adminAuth, ...JSON.parse(savedAuth) };
+      } catch (e) {}
+
+      try {
+        const savedCloud = localStorage.getItem(CLOUD_CFG_KEY);
+        if (savedCloud) cloudCfg = { ...cloudCfg, ...JSON.parse(savedCloud) };
+      } catch (e) {}
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlView = params.get('view');
+        const urlDb = params.get('db');
+        const urlRoom = params.get('room');
+
+        if (urlDb) {
+          cloudCfg.dbUrl = sanitizeFirebaseUrl(urlDb);
+          if (urlRoom) cloudCfg.roomId = sanitizeRoom(urlRoom);
+          cloudCfg.connected = true;
+          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+        }
+
+        if (urlView === 'player') {
+          currentView = 'player';
+        } else if (urlView === 'telao') {
+          currentView = 'telao';
+        }
+      } catch (e) {}
+    }
+
+    function saveState(syncCloud = true) {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (syncCloud && cloudCfg.connected && !isApplyingRemote) {
+        pushCloudState(false);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+
+    /* CLOUD SYNC (FIREBASE REST REALTIME) */
+    function sanitizeFirebaseUrl(raw) {
+      let val = (raw || '').trim();
+      const match = val.match(/https:\/\/[a-zA-Z0-9-]+(?:-default-rtdb)?\.[a-zA-Z0-9.-]+/);
+      if (match) val = match[0];
+      return val.replace(/\/+$/, '');
+    }
+
+    function sanitizeRoom(raw) {
+      return (raw || 'mara-arena-1').trim().replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'mara-arena-1';
+    }
+
+    function getCloudEndpoint() {
+      if (!cloudCfg.dbUrl) return '';
+      return `${cloudCfg.dbUrl}/marabattle_rooms/${sanitizeRoom(cloudCfg.roomId)}.json`;
+    }
+
+    async function connectFirebaseCloud() {
+      const urlInput = document.getElementById('firebaseDbUrl').value;
+      const roomInput = document.getElementById('firebaseRoomId').value;
+      const cleanUrl = sanitizeFirebaseUrl(urlInput);
+      const cleanRoom = sanitizeRoom(roomInput);
+
+      if (!cleanUrl || !cleanUrl.startsWith('https://')) {
+        showToast('Informe uma Database URL válida do Firebase.');
+        return;
+      }
+
+      cloudCfg.dbUrl = cleanUrl;
+      cloudCfg.roomId = cleanRoom;
+      cloudCfg.connected = true;
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+
+      await pushCloudState(true);
+      startCloudPolling();
+      renderAll();
+    }
+
+    function disconnectFirebaseCloud() {
+      cloudCfg.connected = false;
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      renderAll();
+      showToast('Nuvem desconectada.');
+    }
+
+    async function pushCloudState(notify = false) {
+      const endpoint = getCloudEndpoint();
+      if (!endpoint) return;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (notify) showToast('Sincronizado com a nuvem!');
+      } catch (e) {
+        if (notify) showToast('Erro ao conectar Firebase. Verifique regras em modo teste.');
+      }
+    }
+
+    async function pullCloudState() {
+      const endpoint = getCloudEndpoint();
+      if (!endpoint || !cloudCfg.connected) return;
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.updatedAt && remote.updatedAt > (state.updatedAt || 0)) {
+          isApplyingRemote = true;
+          state = sanitizeState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          isApplyingRemote = false;
+        }
+      } catch (e) {
+        isApplyingRemote = false;
+      }
+    }
+
+    function startCloudPolling() {
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      if (!cloudCfg.connected) return;
+      pullCloudState();
+      cloudPollTimer = setInterval(pullCloudState, 3000);
+    }
+
+    /* NAVIGATION & ADMIN AUTH */
+    function switchView(view) {
+      currentView = view;
+      const vp = document.getElementById('viewPlayer');
+      const va = document.getElementById('viewAdmin');
+      const vt = document.getElementById('viewTelao');
+
+      if (vp) vp.classList.toggle('hidden', view !== 'player');
+      if (va) va.classList.toggle('hidden', view !== 'admin');
+      if (vt) vt.classList.toggle('hidden', view !== 'telao');
+
+      const tp = document.getElementById('tabPlayer');
+      const ta = document.getElementById('tabAdmin');
+      const tt = document.getElementById('tabTelao');
+
+      if (tp) tp.classList.toggle('active', view === 'player');
+      if (ta) ta.classList.toggle('active', view === 'admin');
+      if (tt) tt.classList.toggle('active', view === 'telao');
+
+      renderAll();
+    }
+
+    function requestAdminView() {
+      if (isAdminUnlocked) {
+        switchView('admin');
+        return;
+      }
+      const passInput = document.getElementById('adminPassInput');
+      if (passInput) {
+        passInput.value = '';
+        passInput.type = 'password';
+      }
+      const hint = document.getElementById('defaultPassHint');
+      if (hint) hint.classList.toggle('hidden', !!adminAuth.isCustomPassword);
+      const modal = document.getElementById('adminAuthModal');
+      if (modal) modal.classList.add('open');
+      setTimeout(() => passInput && passInput.focus(), 80);
+    }
+
+    function togglePassVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function verifyAdminPass() {
+      const typed = (document.getElementById('adminPassInput')?.value || '').trim();
+      if (typed === String(adminAuth.password)) {
+        isAdminUnlocked = true;
+        closeModal('adminAuthModal');
+        switchView('admin');
+        showToast('Painel ADM liberado.');
+      } else {
+        showToast('Senha incorreta.');
+      }
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      switchView('player');
+    }
+
+    function saveAdminProfile() {
+      const nameVal = (document.getElementById('admNameInput')?.value || '').trim();
+      adminAuth.name = nameVal || 'Organização Oficial';
+      localStorage.setItem(AUTH_KEY, JSON.stringify(adminAuth));
+      renderHeaderAndFooter();
+      showToast('Nome do ADM salvo.');
+    }
+
+    function updateAdminPassword() {
+      saveAdminProfile();
+      const p1 = document.getElementById('admNewPass').value;
+      const p2 = document.getElementById('admConfirmPass').value;
+      if (!p1 && !p2) return;
+      if (p1.length < 4) {
+        showToast('A senha deve ter no mínimo 4 caracteres.');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('As senhas não conferem.');
+        return;
+      }
+      adminAuth.password = p1;
+      adminAuth.isCustomPassword = true;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(adminAuth));
+      document.getElementById('admNewPass').value = '';
+      document.getElementById('admConfirmPass').value = '';
+      showToast('Senha do ADM atualizada!');
+    }
+
+    function resetDefaultPassword() {
+      adminAuth.password = '1234';
+      adminAuth.isCustomPassword = false;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(adminAuth));
+      showToast('Senha restaurada para 1234.');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    /* INLINE EDITING */
+    function startInlineEdit(field) {
+      const wrapMap = {
+        title: { wrap: 'editTitleWrap', current: state.title },
+        venue: { wrap: 'editVenueWrap', current: state.venue },
+        date: { wrap: 'editDateWrap', current: state.date }
+      };
+      const target = wrapMap[field];
+      const wrapEl = document.getElementById(target.wrap);
+      if (!wrapEl || wrapEl.querySelector('input')) return;
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'inline-input';
+      input.value = target.current;
+
+      const commit = () => {
+        const val = input.value.trim();
+        if (val) {
+          state[field] = val;
+          saveState();
+        }
+        renderHeaderAndFooter();
+      };
+
+      input.onblur = commit;
+      input.onkeydown = (e) => {
+        if (e.key === 'Enter') commit();
+        if (e.key === 'Escape') renderHeaderAndFooter();
+      };
+
+      wrapEl.innerHTML = '';
+      wrapEl.appendChild(input);
+      input.focus();
+      input.select();
+    }
+
+    /* GAME PRESETS, PLATFORM & DYNAMIC RULES */
+    function renderGamePresets() {
+      const grid = document.getElementById('gamePresetsGrid');
+      if (!grid) return;
+      grid.innerHTML = GAME_PRESETS.map((g) => `
+        <button type="button" class="game-chip ${state.gameId === g.id ? 'selected' : ''}" onclick="selectGamePreset('${g.id}')">
+          <div class="g-top"><span>${g.icon}</span></div>
+          <div class="g-name">${g.name}</div>
+          <div class="g-tag">${g.platform}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectGamePreset(id) {
+      const preset = GAME_PRESETS.find((g) => g.id === id) || GAME_PRESETS[0];
+      state.gameId = preset.id;
+      state.gameName = preset.id === 'custom' ? (state.gameName || 'Torneio Personalizado') : preset.name;
+      state.gameCategory = preset.category;
+      state.platform = preset.platform;
+      state.format = preset.format;
+      state.minutes = preset.minutes;
+      state.rules = getDynamicRules(state.gameCategory, state.format);
+      saveState();
+      renderAll();
+    }
+
+    function handleCustomGameInput(val) {
+      state.gameName = val;
+      const lower = val.toLowerCase();
+      const matched = GAME_PRESETS.find((g) => g.keywords.some((k) => lower.includes(k)));
+      if (matched) {
+        state.gameId = matched.id;
+        state.gameCategory = matched.category;
+        state.rules = getDynamicRules(state.gameCategory, state.format);
+      } else {
+        state.gameId = 'custom';
+      }
+      saveState();
+      renderHeaderAndFooter();
+      renderPlayerPills();
+    }
+
+    function handlePlatformSelect(val) {
+      state.platform = val;
+      const wrap = document.getElementById('customPlatformWrap');
+      if (wrap) wrap.classList.toggle('hidden', val !== 'Outra');
+      saveState();
+      renderPlayerPills();
+    }
+
+    function updateCustomPlatform(val) {
+      state.customPlatform = val;
+      saveState();
+      renderPlayerPills();
+    }
+
+    function getActivePlatformLabel() {
+      if (state.platform === 'Outra') {
+        return (state.customPlatform || '').trim() || 'Outra Plataforma';
+      }
+      return state.platform;
+    }
+
+    function handleFormatChange(val) {
+      state.format = val;
+      state.rules = getDynamicRules(state.gameCategory, state.format);
+      saveState();
+      renderAll();
+    }
+
+    function updateSetting(key, val) {
+      state[key] = val;
+      saveState();
+      renderAll();
+    }
+
+    /* CAPACITY CALCULATOR & AUTOMATIC LIMIT LOCK */
+    function getCapacityMetrics() {
+      const hours = parseFloat(state.hours) || 1;
+      const stations = parseInt(state.stations, 10) || 1;
+      const minutes = parseInt(state.minutes, 10) || 5;
+      const totalMinutes = hours * 60;
+      const maxMatches = Math.max(1, Math.floor((totalMinutes / minutes) * stations));
+      const maxPlayers = state.format === 'double'
+        ? Math.max(2, Math.floor(maxMatches / 2) + 1)
+        : Math.max(2, maxMatches + 1);
+      return { hours, stations, minutes, maxMatches, maxPlayers };
+    }
+
+    function isCapacityFull() {
+      const { maxPlayers } = getCapacityMetrics();
+      return state.players.length >= maxPlayers;
+    }
+
+    function recalcCapacity(fromUserInput = false) {
+      if (fromUserInput) {
+        state.hours = parseFloat(document.getElementById('calcHours').value) || 1;
+        state.stations = parseInt(document.getElementById('calcStations').value, 10) || 1;
+        state.minutes = parseInt(document.getElementById('calcMinutes').value, 10) || 5;
+        saveState();
+      }
+
+      const { hours, stations, maxMatches, maxPlayers } = getCapacityMetrics();
+      const count = state.players.length;
+      const banner = document.getElementById('calcBanner');
+      if (banner) {
+        banner.className = 'calc-banner';
+        if (count < maxPlayers * 0.85) {
+          banner.classList.add('ok');
+          banner.innerHTML = `<span>✅ Limite configurado: ${maxPlayers} jogadores (${maxMatches} partidas em ${hours}h)</span><span>Inscritos: ${count}/${maxPlayers}</span>`;
+        } else if (count < maxPlayers) {
+          banner.classList.add('warn');
+          banner.innerHTML = `<span>⚠️ Últimas vagas: ${count}/${maxPlayers} jogadores (${maxMatches} partidas)</span><span>Bloqueia ao atingir ${maxPlayers}</span>`;
+        } else {
+          banner.classList.add('danger');
+          banner.innerHTML = `<span>🔒 Limite máximo atingido (${count}/${maxPlayers} jogadores) — Inscrições públicas bloqueadas!</span><span>Aumente o tempo/estações ou encaixe via ADM</span>`;
+        }
+      }
+
+      const stEl = document.getElementById('statStationCount');
+      if (stEl) stEl.textContent = stations;
+      if (fromUserInput) renderPlayerPills();
+    }
+
+    /* PLAYER REGISTRATION, WHATSAPP FRIEND INVITE & SMART BYE FILLING */
+    function readImageAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              const maxDim = 96;
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            } catch (e) {
+              resolve('');
+            }
+          };
+          img.onerror = () => resolve('');
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePlayerRegister(e) {
+      e.preventDefault();
+      if (state.registrationLocked) {
+        showToast('Inscrições encerradas pelo ADM.');
+        return;
+      }
+      if (isCapacityFull()) {
+        showToast('Limite máximo de jogadores atingido para o tempo do evento!');
+        renderPlayerPills();
+        return;
+      }
+
+      const nick = document.getElementById('regNickname').value.trim();
+      const contact = document.getElementById('regContact').value.trim();
+      const photoFile = document.getElementById('regPhoto').files[0];
+
+      if (!nick) return;
+      const photoData = await readImageAsDataUrl(photoFile);
+
+      const ok = addPlayerEntity(nick, contact, photoData, false);
+      if (!ok) return;
+
+      document.getElementById('playerRegForm').reset();
+      saveState();
+      renderAll();
+      showToast('Inscrição confirmada!');
+    }
+
+    function sendFriendWhatsappInvite() {
+      const rawPhone = (document.getElementById('inviteFriendWhatsapp')?.value || '').replace(/\D/g, '');
+      const shareUrl = getCompetitorShareUrl();
+      const msg = encodeURIComponent(
+        `🎮 Bora jogar o torneio *${state.title}* (${state.gameName}) no *MARABattle*!\n` +
+        `📍 Local: ${state.venue} • ${state.date}\n` +
+        `👉 Faça sua inscrição pelo link oficial:\n${shareUrl}`
+      );
+      const waUrl = rawPhone
+        ? `https://wa.me/${rawPhone.startsWith('55') ? rawPhone : '55' + rawPhone}?text=${msg}`
+        : `https://wa.me/?text=${msg}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function getAvailableByeSlotsCount() {
+      if (!state.started) return 0;
+      let slots = 0;
+      state.matches.forEach((m) => {
+        if (m.round === 1 && !m.completed) {
+          if (m.pA && !m.pB) slots++;
+          else if (!m.pA && m.pB) slots++;
+          else if (!m.pA && !m.pB) slots += 2;
+        }
+      });
+      return slots;
+    }
+
+    function findOpenByeSlot() {
+      for (const m of state.matches) {
+        if (m.round === 1 && !m.completed) {
+          if (m.pA && !m.pB) return { match: m, slotKey: 'pB' };
+          if (!m.pA && m.pB) return { match: m, slotKey: 'pA' };
+        }
+      }
+      for (const m of state.matches) {
+        if (m.round === 1 && !m.completed && !m.pA && !m.pB) {
+          return { match: m, slotKey: 'pA' };
+        }
+      }
+      return null;
+    }
+
+    function addPlayerEntity(name, contact = '', photo = '', isAdminAction = false) {
+      const clean = name.trim();
+      if (!clean) return false;
+      const exists = state.players.some((p) => p.name.toLowerCase() === clean.toLowerCase());
+      if (exists) {
+        showToast(`"${clean}" já está inscrito.`);
+        return false;
+      }
+
+      if (!isAdminAction && isCapacityFull()) {
+        showToast('Limite de vagas atingido!');
+        return false;
+      }
+
+      const newPlayer = {
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: clean,
+        contact,
+        photo
+      };
+      state.players.push(newPlayer);
+
+      if (state.started && state.matches.length > 0) {
+        const byeSlot = findOpenByeSlot();
+        if (byeSlot) {
+          const { match, slotKey } = byeSlot;
+          match[slotKey] = newPlayer.id;
+          match.winnerId = null;
+          match.scoreA = 0;
+          match.scoreB = 0;
+          match.penA = 0;
+          match.penB = 0;
+          match.hasPenalties = false;
+          match.completed = false;
+          showToast(`${clean} encaixado em vaga BYE da Rodada 1!`);
+        } else if (state.format === 'groups' && state.groups.length > 0) {
+          let minIdx = 0;
+          state.groups.forEach((g, i) => {
+            if (g.playerIds.length < state.groups[minIdx].playerIds.length) minIdx = i;
+          });
+          const targetGroup = state.groups[minIdx];
+          targetGroup.playerIds.forEach((existingId) => {
+            state.matches.push({
+              id: 'mg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+              bracket: 'group',
+              groupIndex: minIdx,
+              round: 1,
+              totalRounds: 1,
+              title: targetGroup.name,
+              pA: existingId,
+              pB: newPlayer.id,
+              scoreA: 0,
+              scoreB: 0,
+              penA: 0,
+              penB: 0,
+              hasPenalties: false,
+              winnerId: null,
+              completed: false
+            });
+          });
+          targetGroup.playerIds.push(newPlayer.id);
+          showToast(`${clean} adicionado ao ${targetGroup.name}!`);
+        }
+      }
+      return true;
+    }
+
+    function adminAddSinglePlayer() {
+      const input = document.getElementById('admAddSingle');
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      if (addPlayerEntity(val, '', '', true)) {
+        input.value = '';
+        saveState();
+        renderAll();
+      }
+    }
+
+    function importBatchPlayers() {
+      const raw = document.getElementById('admBatchInput')?.value || '';
+      const lines = raw.split(/?
+/).map((l) => l.split(',')[0].split(';')[0].trim()).filter(Boolean);
+      let added = 0;
+      lines.forEach((name) => {
+        if (addPlayerEntity(name, '', '', true)) added++;
+      });
+      document.getElementById('admBatchInput').value = '';
+      saveState();
+      renderAll();
+      showToast(`${added} competidor(es) importado(s).`);
+    }
+
+    function removePlayer(id) {
+      state.players = state.players.filter((p) => p.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function clearAllPlayers() {
+      state.players = [];
+      state.matches = [];
+      state.groups = [];
+      state.started = false;
+      state.registrationLocked = false;
+      state.liveCall = null;
+      saveState();
+      renderAll();
+    }
+
+    function toggleRegistrationLock() {
+      state.registrationLocked = !state.registrationLocked;
+      saveState();
+      renderAll();
+    }
+
+    function getPlayerName(id) {
+      if (!id) return 'BYE';
+      if (id === 'TBD') return 'A definir';
+      const p = state.players.find((x) => x.id === id);
+      return p ? p.name : 'Competidor';
+    }
+
+    /* TOURNAMENT & BRACKET GENERATION */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function nextPowerOfTwo(n) {
+      let p = 1;
+      while (p < n) p *= 2;
+      return p;
+    }
+
+    function matchSupportsPenalties(m) {
+      return state.gameCategory === 'football' && m.bracket !== 'group';
+    }
+
+    function getRoundFormatLabel(roundIndex, totalRounds, bracketType = 'winners') {
+      if (state.gameCategory === 'fighting' && state.format === 'single') {
+        if (bracketType === 'third' || roundIndex >= totalRounds - 1) {
+          return { text: 'MD3 (Melhor de 3)', isMd3: true };
+        }
+        return { text: 'MD1 (1 Luta)', isMd3: false };
+      }
+
+      if (state.gameCategory === 'fighting' && state.format === 'double') {
+        return { text: 'MD3 (Melhor de 3)', isMd3: true };
+      }
+
+      if (state.gameCategory === 'football') {
+        if (bracketType === 'group') return { text: 'Pontos Corridos', isMd3: false };
+        return { text: 'Jogo Único + Pênaltis', isMd3: true };
+      }
+
+      return { text: 'Partida Oficial', isMd3: false };
+    }
+
+    function getRoundTitle(roundIndex, totalRounds, bracketType = 'winners') {
+      if (bracketType === 'third') return 'Disputa de 3º Lugar';
+      if (bracketType === 'grand') return 'Grand Final';
+      if (bracketType === 'grand_reset') return 'Grand Final (Reset)';
+      const prefix = bracketType === 'losers' ? 'Losers • ' : '';
+      const diff = totalRounds - roundIndex;
+      if (diff === 0) return prefix + 'Final';
+      if (diff === 1) return prefix + 'Semifinal';
+      if (diff === 2) return prefix + 'Quartas de Final';
+      if (diff === 3) return prefix + 'Oitavas de Final';
+      return `${prefix}Rodada ${roundIndex}`;
+    }
+
+    function generateTournament() {
+      if (state.players.length < 2) {
+        showToast('Cadastre pelo menos 2 competidores.');
+        return;
+      }
+
+      state.started = true;
+      state.registrationLocked = true;
+      state.matches = [];
+      state.groups = [];
+      state.liveCall = null;
+
+      const shuffled = shuffleArray(state.players);
+
+      if (state.format === 'groups') {
+        buildGroupStage(shuffled);
+      } else if (state.format === 'double') {
+        buildDoubleElimination(shuffled);
+      } else if (state.format === 'ranking') {
+        buildRankingRounds(shuffled);
+      } else {
+        buildSingleElimination(shuffled, 'winners');
+      }
+
+      saveState();
+      renderAll();
+      showToast('Chaves geradas com sucesso!');
+    }
+
+    function distributePlayersWithByes(playersList, bracketSize) {
+      const numMatchesR1 = bracketSize / 2;
+      const pairs = Array.from({ length: numMatchesR1 }, () => [null, null]);
+
+      playersList.forEach((p, idx) => {
+        if (idx < numMatchesR1) {
+          pairs[idx][0] = p.id;
+        } else {
+          pairs[idx - numMatchesR1][1] = p.id;
+        }
+      });
+
+      const slots = [];
+      pairs.forEach(([a, b]) => {
+        slots.push(a, b);
+      });
+      return slots;
+    }
+
+    function buildSingleElimination(playersList, bracketType = 'winners') {
+      const size = nextPowerOfTwo(playersList.length);
+      const totalRounds = Math.log2(size);
+      const slots = distributePlayersWithByes(playersList, size);
+
+      let matchCounter = state.matches.length + 1;
+      const roundMatches = {};
+
+      for (let r = 1; r <= totalRounds; r++) {
+        roundMatches[r] = [];
+        const countInRound = size / Math.pow(2, r);
+        for (let i = 0; i < countInRound; i++) {
+          const pA = r === 1 ? slots[i * 2] : 'TBD';
+          const pB = r === 1 ? slots[i * 2 + 1] : 'TBD';
+
+          const m = {
+            id: 'm_' + matchCounter++,
+            bracket: bracketType,
+            round: r,
+            totalRounds,
+            title: getRoundTitle(r, totalRounds, bracketType),
+            pA,
+            pB,
+            scoreA: 0,
+            scoreB: 0,
+            penA: 0,
+            penB: 0,
+            hasPenalties: false,
+            winnerId: null,
+            completed: false,
+            nextMatchId: null,
+            nextSlot: null,
+            loserNextMatchId: null,
+            loserNextSlot: null
+          };
+          roundMatches[r].push(m);
+          state.matches.push(m);
+        }
+      }
+
+      for (let r = 1; r < totalRounds; r++) {
+        roundMatches[r].forEach((m, idx) => {
+          const target = roundMatches[r + 1][Math.floor(idx / 2)];
+          m.nextMatchId = target.id;
+          m.nextSlot = idx % 2 === 0 ? 'pA' : 'pB';
+        });
+      }
+
+      if (state.thirdPlace && totalRounds >= 2 && bracketType === 'winners') {
+        const thirdMatch = {
+          id: 'm_third_' + Date.now(),
+          bracket: 'third',
+          round: totalRounds,
+          totalRounds,
+          title: 'Disputa de 3º Lugar',
+          pA: 'TBD',
+          pB: 'TBD',
+          scoreA: 0,
+          scoreB: 0,
+          penA: 0,
+          penB: 0,
+          hasPenalties: false,
+          winnerId: null,
+          completed: false
+        };
+        state.matches.push(thirdMatch);
+        const semis = roundMatches[totalRounds - 1];
+        if (semis && semis.length === 2) {
+          semis[0].loserNextMatchId = thirdMatch.id;
+          semis[0].loserNextSlot = 'pA';
+          semis[1].loserNextMatchId = thirdMatch.id;
+          semis[1].loserNextSlot = 'pB';
+        }
+      }
+
+      propagateByes();
+    }
+
+    function buildDoubleElimination(playersList) {
+      buildSingleElimination(playersList, 'winners');
+      const winnersMatches = state.matches.filter((m) => m.bracket === 'winners');
+      const wRounds = winnersMatches[0].totalRounds;
+      const wFinal = winnersMatches.find((m) => m.round === wRounds);
+
+      const lCount = Math.max(1, Math.floor(playersList.length / 2));
+      const lSize = nextPowerOfTwo(lCount);
+      const lRounds = Math.max(1, Math.log2(lSize));
+      const lMatchesByRound = {};
+      let counter = 100;
+
+      for (let r = 1; r <= lRounds; r++) {
+        lMatchesByRound[r] = [];
+        const cnt = lSize / Math.pow(2, r);
+        for (let i = 0; i < cnt; i++) {
+          const lm = {
+            id: 'ml_' + counter++,
+            bracket: 'losers',
+            round: r,
+            totalRounds: lRounds,
+            title: getRoundTitle(r, lRounds, 'losers'),
+            pA: 'TBD',
+            pB: 'TBD',
+            scoreA: 0,
+            scoreB: 0,
+            penA: 0,
+            penB: 0,
+            hasPenalties: false,
+            winnerId: null,
+            completed: false,
+            nextMatchId: null,
+            nextSlot: null
+          };
+          lMatchesByRound[r].push(lm);
+          state.matches.push(lm);
+        }
+      }
+
+      for (let r = 1; r < lRounds; r++) {
+        lMatchesByRound[r].forEach((m, idx) => {
+          const target = lMatchesByRound[r + 1][Math.floor(idx / 2)];
+          m.nextMatchId = target.id;
+          m.nextSlot = idx % 2 === 0 ? 'pA' : 'pB';
+        });
+      }
+
+      const wR1 = winnersMatches.filter((m) => m.round === 1);
+      wR1.forEach((wm, idx) => {
+        const target = lMatchesByRound[1][Math.floor(idx / 2)];
+        if (target) {
+          wm.loserNextMatchId = target.id;
+          wm.loserNextSlot = idx % 2 === 0 ? 'pA' : 'pB';
+        }
+      });
+
+      const lFinal = lMatchesByRound[lRounds][0];
+
+      const grandReset = {
+        id: 'm_grand_reset',
+        bracket: 'grand_reset',
+        round: 2,
+        totalRounds: 2,
+        title: 'Grand Final (Bracket Reset)',
+        pA: 'TBD',
+        pB: 'TBD',
+        scoreA: 0,
+        scoreB: 0,
+        penA: 0,
+        penB: 0,
+        hasPenalties: false,
+        winnerId: null,
+        completed: false,
+        hiddenUntilReset: true
+      };
+
+      const grandFinal = {
+        id: 'm_grand_final',
+        bracket: 'grand',
+        round: 1,
+        totalRounds: 2,
+        title: 'Grand Final (Winners vs Losers)',
+        pA: 'TBD',
+        pB: 'TBD',
+        scoreA: 0,
+        scoreB: 0,
+        penA: 0,
+        penB: 0,
+        hasPenalties: false,
+        winnerId: null,
+        completed: false,
+        resetMatchId: grandReset.id
+      };
+
+      wFinal.nextMatchId = grandFinal.id;
+      wFinal.nextSlot = 'pA';
+      lFinal.nextMatchId = grandFinal.id;
+      lFinal.nextSlot = 'pB';
+
+      state.matches.push(grandFinal, grandReset);
+      propagateByes();
+    }
+
+    function buildGroupStage(playersList) {
+      const numGroups = playersList.length >= 6 ? 2 : 1;
+      state.groups = Array.from({ length: numGroups }, (_, idx) => ({
+        name: `Grupo ${String.fromCharCode(65 + idx)}`,
+        playerIds: []
+      }));
+
+      playersList.forEach((p, idx) => {
+        state.groups[idx % numGroups].playerIds.push(p.id);
+      });
+
+      let mId = 1;
+      state.groups.forEach((g, gIdx) => {
+        for (let i = 0; i < g.playerIds.length; i++) {
+          for (let j = i + 1; j < g.playerIds.length; j++) {
+            state.matches.push({
+              id: 'mg_' + mId++,
+              bracket: 'group',
+              groupIndex: gIdx,
+              round: 1,
+              totalRounds: 1,
+              title: g.name,
+              pA: g.playerIds[i],
+              pB: g.playerIds[j],
+              scoreA: 0,
+              scoreB: 0,
+              penA: 0,
+              penB: 0,
+              hasPenalties: false,
+              winnerId: null,
+              completed: false
+            });
+          }
+        }
+      });
+    }
+
+    function buildRankingRounds(playersList) {
+      const half = Math.ceil(playersList.length / 2);
+      for (let i = 0; i < half; i++) {
+        const pA = playersList[i].id;
+        const pB = playersList[i + half] ? playersList[i + half].id : null;
+        const m = {
+          id: 'mr_' + (i + 1),
+          bracket: 'winners',
+          round: 1,
+          totalRounds: 1,
+          title: 'Bateria / Rodada 1',
+          pA,
+          pB,
+          scoreA: 0,
+          scoreB: 0,
+          penA: 0,
+          penB: 0,
+          hasPenalties: false,
+          winnerId: null,
+          completed: false
+        };
+        state.matches.push(m);
+      }
+      propagateByes();
+    }
+
+    /* AVANÇO AUTOMÁTICO DE BYE */
+    function propagateByes() {
+      let changed = true;
+      let guard = 0;
+      while (changed && guard < 15) {
+        changed = false;
+        guard++;
+        state.matches.forEach((m) => {
+          const aIsBye = m.pA === null;
+          const bIsBye = m.pB === null;
+          const aReady = m.pA && m.pA !== 'TBD';
+          const bReady = m.pB && m.pB !== 'TBD';
+
+          if (!m.completed) {
+            if (aReady && bIsBye) {
+              m.winnerId = m.pA;
+              m.completed = true;
+              changed = true;
+            } else if (bReady && aIsBye) {
+              m.winnerId = m.pB;
+              m.completed = true;
+              changed = true;
+            } else if (aIsBye && bIsBye) {
+              m.winnerId = null;
+              m.completed = true;
+              changed = true;
+            }
+          }
+
+          if (m.completed && m.nextMatchId) {
+            const next = state.matches.find((x) => x.id === m.nextMatchId);
+            if (next) {
+              const targetVal = m.winnerId ? m.winnerId : null;
+              if (next[m.nextSlot] === 'TBD') {
+                next[m.nextSlot] = targetVal;
+                changed = true;
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function updateMatchScore(matchId, side, val) {
+      const m = state.matches.find((x) => x.id === matchId);
+      if (!m) return;
+      const num = parseInt(val, 10);
+      if (side === 'A') m.scoreA = isNaN(num) ? 0 : Math.max(0, num);
+      if (side === 'B') m.scoreB = isNaN(num) ? 0 : Math.max(0, num);
+
+      if (matchSupportsPenalties(m)) {
+        m.hasPenalties = m.scoreA === m.scoreB;
+        if (!m.hasPenalties) {
+          m.penA = 0;
+          m.penB = 0;
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updateMatchPenalty(matchId, side, val) {
+      const m = state.matches.find((x) => x.id === matchId);
+      if (!m) return;
+      const num = parseInt(val, 10);
+      if (side === 'A') m.penA = isNaN(num) ? 0 : Math.max(0, num);
+      if (side === 'B') m.penB = isNaN(num) ? 0 : Math.max(0, num);
+      saveState();
+    }
+
+    function confirmMatchResult(matchId) {
+      const m = state.matches.find((x) => x.id === matchId);
+      if (!m || !m.pA || !m.pB || m.pA === 'TBD' || m.pB === 'TBD') {
+        showToast('Aguardando definição dos dois competidores.');
+        return;
+      }
+
+      if (m.bracket !== 'group' && m.scoreA === m.scoreB) {
+        if (matchSupportsPenalties(m)) {
+          m.hasPenalties = true;
+          const penA = parseInt(m.penA, 10) || 0;
+          const penB = parseInt(m.penB, 10) || 0;
+          if (penA === penB) {
+            saveState();
+            renderAll();
+            showToast('Empate no jogo! Informe o placar vencedor dos pênaltis.');
+            return;
+          }
+          m.winnerId = penA > penB ? m.pA : m.pB;
+        } else {
+          showToast('Mata-mata não permite empate. Defina o vencedor.');
+          return;
+        }
+      } else {
+        m.hasPenalties = false;
+        m.penA = 0;
+        m.penB = 0;
+        if (m.scoreA > m.scoreB) m.winnerId = m.pA;
+        else if (m.scoreB > m.scoreA) m.winnerId = m.pB;
+        else m.winnerId = 'DRAW';
+      }
+
+      m.completed = true;
+      const loserId = m.winnerId === m.pA ? m.pB : (m.winnerId === m.pB ? m.pA : null);
+
+      if (m.nextMatchId && m.winnerId && m.winnerId !== 'DRAW') {
+        const next = state.matches.find((x) => x.id === m.nextMatchId);
+        if (next) next[m.nextSlot] = m.winnerId;
+      }
+
+      if (m.loserNextMatchId && loserId) {
+        const lNext = state.matches.find((x) => x.id === m.loserNextMatchId);
+        if (lNext) lNext[m.loserNextSlot] = loserId;
+      }
+
+      if (m.bracket === 'grand' && m.winnerId === m.pB && m.resetMatchId) {
+        const resetM = state.matches.find((x) => x.id === m.resetMatchId);
+        if (resetM) {
+          resetM.hiddenUntilReset = false;
+          resetM.pA = m.pA;
+          resetM.pB = m.pB;
+          showToast('Bracket Reset ativado para a Grand Final!');
+        }
+      }
+
+      if (state.liveCall && state.liveCall.matchId === m.id) {
+        state.liveCall = null;
+      }
+
+      propagateByes();
+
+      if (m.bracket === 'group') {
+        const allGroupDone = state.matches.filter((x) => x.bracket === 'group').every((x) => x.completed);
+        const hasKnockout = state.matches.some((x) => x.bracket === 'winners');
+        if (allGroupDone && !hasKnockout) {
+          const qualified = [];
+          state.groups.forEach((g, idx) => {
+            const table = computeGroupStandings(idx);
+            table.slice(0, 2).forEach((row) => {
+              const pObj = state.players.find((p) => p.id === row.playerId);
+              if (pObj) qualified.push(pObj);
+            });
+          });
+          if (qualified.length >= 2) {
+            buildSingleElimination(qualified, 'winners');
+            showToast('Fase de grupos concluída! Mata-mata gerado.');
+          }
+        }
+      }
+
+      saveState();
+      renderAll();
+      showToast('Resultado salvo e chave atualizada!');
+    }
+
+    function callMatchToArena(matchId) {
+      const m = state.matches.find((x) => x.id === matchId);
+      if (!m) return;
+      const stationNum = (state.matches.indexOf(m) % Math.max(1, state.stations)) + 1;
+      state.liveCall = {
+        matchId: m.id,
+        text: `${getPlayerName(m.pA)} VS ${getPlayerName(m.pB)} (${m.title})`,
+        station: `Estação ${stationNum}`
+      };
+      saveState();
+      renderAll();
+      showToast('Chamada enviada ao Telão!');
+    }
+
+    function resetTournamentBracket() {
+      state.matches = [];
+      state.groups = [];
+      state.started = false;
+      state.registrationLocked = false;
+      state.liveCall = null;
+      saveState();
+      renderAll();
+    }
+
+    function loadDemoTournament() {
+      const demoNames = [
+        'RyuMaraba',
+        'Ken_SLZ',
+        'ChunLi_MA',
+        'GuileBR',
+        'AkumaBeast',
+        'CammyPro',
+        'LukeArena',
+        'JuriStar'
+      ];
+      state.players = demoNames.map((n, i) => ({
+        id: 'demo_' + (i + 1),
+        name: n,
+        contact: '(98) 99999-000' + (i + 1),
+        photo: ''
+      }));
+      generateTournament();
+    }
+
+    /* GROUP STANDINGS & PODIUM */
+    function computeGroupStandings(groupIndex) {
+      const g = state.groups[groupIndex];
+      if (!g) return [];
+      const stats = {};
+      g.playerIds.forEach((id) => {
+        stats[id] = { playerId: id, pts: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0 };
+      });
+
+      state.matches
+        .filter((m) => m.bracket === 'group' && m.groupIndex === groupIndex && m.completed)
+        .forEach((m) => {
+          const a = stats[m.pA];
+          const b = stats[m.pB];
+          if (!a || !b) return;
+          a.gf += m.scoreA;
+          a.ga += m.scoreB;
+          b.gf += m.scoreB;
+          b.ga += m.scoreA;
+          if (m.scoreA > m.scoreB) {
+            a.pts += 3; a.w++; b.l++;
+          } else if (m.scoreB > m.scoreA) {
+            b.pts += 3; b.w++; a.l++;
+          } else {
+            a.pts += 1; b.pts += 1; a.d++; b.d++;
+          }
+        });
+
+      return Object.values(stats)
+        .map((s) => ({ ...s, gd: s.gf - s.ga }))
+        .sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf);
+    }
+
+    function getPodiumData() {
+      if (!state.started || state.matches.length === 0) return null;
+
+      if (state.format === 'double') {
+        const resetM = state.matches.find((m) => m.bracket === 'grand_reset' && !m.hiddenUntilReset);
+        const grandM = resetM || state.matches.find((m) => m.bracket === 'grand');
+        if (!grandM || !grandM.completed || !grandM.winnerId) return null;
+        const first = grandM.winnerId;
+        const second = grandM.winnerId === grandM.pA ? grandM.pB : grandM.pA;
+        const lMatches = state.matches.filter((m) => m.bracket === 'losers');
+        const lFinal = lMatches[lMatches.length - 1];
+        const third = lFinal && lFinal.completed
+          ? (lFinal.winnerId === lFinal.pA ? lFinal.pB : lFinal.pA)
+          : null;
+        return { first, second, third };
+      }
+
+      const winnersMatches = state.matches.filter((m) => m.bracket === 'winners');
+      if (winnersMatches.length === 0) return null;
+      const finalMatch = winnersMatches[winnersMatches.length - 1];
+      if (!finalMatch || !finalMatch.completed || !finalMatch.winnerId) return null;
+
+      const first = finalMatch.winnerId;
+      const second = finalMatch.winnerId === finalMatch.pA ? finalMatch.pB : finalMatch.pA;
+      const thirdM = state.matches.find((m) => m.bracket === 'third');
+      const third = thirdM && thirdM.completed ? thirdM.winnerId : null;
+      return { first, second, third };
+    }
+
+    /* RENDERING */
+    function renderHeaderAndFooter() {
+      const tEl = document.getElementById('displayTitle');
+      const vEl = document.getElementById('displayVenue');
+      const dEl = document.getElementById('displayDate');
+      const fEl = document.getElementById('footerAdmName');
+
+      if (tEl) tEl.textContent = state.title;
+      if (vEl) vEl.textContent = state.venue;
+      if (dEl) dEl.textContent = state.date;
+      if (fEl) fEl.textContent = adminAuth.name || 'Organização Oficial';
+
+      const dot = document.getElementById('headerStatusDot');
+      if (dot) {
+        const podium = getPodiumData();
+        const capFull = isCapacityFull();
+        if (podium) {
+          dot.textContent = 'Torneio Finalizado';
+          dot.className = 'status-dot finished';
+        } else if (state.registrationLocked || capFull) {
+          dot.textContent = state.started ? 'Em Andamento' : 'Vagas Esgotadas / Encerrada';
+          dot.className = 'status-dot locked';
+        } else {
+          dot.textContent = 'Inscrições Abertas';
+          dot.className = 'status-dot';
+        }
+      }
+
+      const cloudBadge = document.getElementById('cloudStatusBadge');
+      const cloudCard = document.getElementById('cloudCardStatus');
+      if (cloudCfg.connected) {
+        if (cloudBadge) {
+          cloudBadge.textContent = `● Nuvem: ${cloudCfg.roomId}`;
+          cloudBadge.classList.add('online');
+        }
+        if (cloudCard) {
+          cloudCard.textContent = `● Conectado (${cloudCfg.roomId})`;
+          cloudCard.className = 'pill pill-cyan';
+        }
+      } else {
+        if (cloudBadge) {
+          cloudBadge.textContent = '● Local';
+          cloudBadge.classList.remove('online');
+        }
+        if (cloudCard) {
+          cloudCard.textContent = 'Offline (Local)';
+          cloudCard.className = 'pill pill-dark';
+        }
+      }
+
+      const callBanner = document.getElementById('liveCallBanner');
+      if (callBanner) {
+        if (state.liveCall) {
+          callBanner.classList.remove('hidden');
+          document.getElementById('liveCallText').textContent = state.liveCall.text;
+          document.getElementById('liveCallStation').textContent = state.liveCall.station;
+        } else {
+          callBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    function getFormatDisplayName() {
+      const map = {
+        single: 'Eliminação Simples (Mata-Mata)',
+        double: 'Dupla Eliminação (Winners + Losers)',
+        groups: 'Fase de Grupos + Mata-Mata',
+        ranking: 'Ranking por Rodadas'
+      };
+      return map[state.format] || 'Mata-Mata';
+    }
+
+    function renderPlayerPills() {
+      const preset = GAME_PRESETS.find((g) => g.id === state.gameId);
+      const icon = preset ? preset.icon : '🎮';
+      const plat = getActivePlatformLabel();
+      const fmtName = getFormatDisplayName();
+      const { maxPlayers } = getCapacityMetrics();
+      const capFull = isCapacityFull();
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('playerGamePill', `${icon} ${state.gameName}`);
+      setTxt('playerFormatPill', fmtName);
+      setTxt('playerPlatformPill', `${state.eventMode} • ${plat}`);
+
+      setTxt('telaoGamePill', `${icon} ${state.gameName}`);
+      setTxt('telaoFormatPill', fmtName);
+      setTxt('telaoPlatformPill', `${state.eventMode} • ${plat}`);
+
+      setTxt('statPlayersCount', `${state.players.length}/${maxPlayers}`);
+      setTxt('statMatchesCount', state.matches.filter((m) => !m.hiddenUntilReset).length);
+      setTxt('statStationCount', state.stations);
+      setTxt('listPlayersCount', state.players.length);
+
+      const regBadge = document.getElementById('regBadge');
+      const regBtn = document.getElementById('regSubmitBtn');
+      const inviteBtn = document.getElementById('inviteFriendBtn');
+      const lockReasonEl = document.getElementById('regLockReason');
+
+      if (regBadge && regBtn && inviteBtn && lockReasonEl) {
+        if (state.registrationLocked) {
+          regBadge.textContent = '● ENCERRADA (ADM)';
+          regBadge.className = 'pill pill-gold';
+          regBtn.disabled = true;
+          regBtn.textContent = 'Inscrições Bloqueadas pelo ADM';
+          inviteBtn.disabled = true;
+          lockReasonEl.classList.remove('hidden');
+          lockReasonEl.innerHTML = '🔒 Chaves já geradas ou inscrições encerradas. Apenas o ADM pode encaixar jogadores em vagas BYE.';
+        } else if (capFull) {
+          regBadge.textContent = '● LOTAÇÃO MÁXIMA';
+          regBadge.className = 'pill pill-gold';
+          regBtn.disabled = true;
+          regBtn.textContent = `Limite Atingido (${state.players.length}/${maxPlayers} vagas)`;
+          inviteBtn.disabled = true;
+          lockReasonEl.classList.remove('hidden');
+          lockReasonEl.innerHTML = `⏱️ O limite máximo de ${maxPlayers} competidores permitido pelo tempo do evento foi atingido.`;
+        } else {
+          regBadge.textContent = `● ABERTA (${maxPlayers - state.players.length} vagas)`;
+          regBadge.className = 'pill pill-cyan';
+          regBtn.disabled = false;
+          regBtn.textContent = 'Confirmar Minha Inscrição';
+          inviteBtn.disabled = false;
+          lockReasonEl.classList.add('hidden');
+        }
+      }
+
+      setTxt('rulesFormatTag', fmtName);
+      setTxt('playerRulesDisplay', state.rules);
+    }
+
+    function renderPlayersDirectory() {
+      const query = (document.getElementById('searchPlayerInput')?.value || '').toLowerCase();
+      const filtered = state.players.filter((p) => p.name.toLowerCase().includes(query));
+
+      const playerListEl = document.getElementById('playerDirectoryList');
+      if (playerListEl) {
+        if (filtered.length === 0) {
+          playerListEl.innerHTML = `<div style="font-size:13px; color:var(--text-muted); padding:8px;">Nenhum competidor inscrito ainda.</div>`;
+        } else {
+          playerListEl.innerHTML = filtered.map((p, idx) => `
+            <div class="player-item ${query && p.name.toLowerCase().includes(query) ? 'highlight' : ''}">
+              <div class="player-left">
+                <div class="avatar">${p.photo ? `<img src="${p.photo}" alt="" />` : escapeHtml(p.name.slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <div class="player-name">#${idx + 1} • ${escapeHtml(p.name)}</div>
+                  ${p.contact ? `<div class="player-contact">${escapeHtml(p.contact)}</div>` : ''}
+                </div>
+              </div>
+              <span class="pill pill-dark">Confirmado</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      const adminListEl = document.getElementById('adminPlayersList');
+      if (adminListEl) {
+        adminListEl.innerHTML = state.players.map((p, idx) => `
+          <div class="player-item">
+            <div class="player-left">
+              <div class="avatar">${p.photo ? `<img src="${p.photo}" alt="" />` : escapeHtml(p.name.slice(0, 2).toUpperCase())}</div>
+              <div>
+                <div class="player-name">#${idx + 1} • ${escapeHtml(p.name)}</div>
+                <div class="player-contact">${escapeHtml(p.contact || 'Sem contato')}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removePlayer('${p.id}')">Remover</button>
+          </div>
+        `).join('');
+      }
+
+      const byeBanner = document.getElementById('byeStatusBanner');
+      if (byeBanner) {
+        const byeCount = getAvailableByeSlotsCount();
+        if (state.started && byeCount > 0) {
+          byeBanner.classList.remove('hidden');
+          byeBanner.innerHTML = `<span>🎯 Tabela não perfeita com ${byeCount} vaga(s) BYE disponível(is) na Rodada 1. Apenas você (ADM) pode adicionar novos jogadores para fechar a tabela.</span>`;
+        } else {
+          byeBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderBracketHTML(isAdminMode) {
+      if (!state.started || state.matches.length === 0) {
+        return `<div style="font-size:13px; color:var(--text-muted); padding:10px 0;">Aguardando geração das chaves.</div>`;
+      }
+
+      let html = '';
+
+      const podium = getPodiumData();
+      if (podium) {
+        html += `
+          <div class="podium-grid" style="margin-bottom:16px;">
+            <div class="podium-card second">
+              <div style="font-size:24px;">🥈</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;">2º LUGAR</div>
+              <div style="font-size:15px; font-weight:800; color:#fff; margin-top:4px;">${escapeHtml(getPlayerName(podium.second))}</div>
+            </div>
+            <div class="podium-card first">
+              <div style="font-size:28px;">🏆</div>
+              <div style="font-size:11px; color:var(--gold); font-weight:800;">CAMPEÃO</div>
+              <div style="font-size:17px; font-weight:800; color:#fff; margin-top:4px;">${escapeHtml(getPlayerName(podium.first))}</div>
+            </div>
+            <div class="podium-card third">
+              <div style="font-size:24px;">🥉</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:700;">3º LUGAR</div>
+              <div style="font-size:15px; font-weight:800; color:#fff; margin-top:4px;">${podium.third ? escapeHtml(getPlayerName(podium.third)) : '—'}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.groups && state.groups.length > 0) {
+        html += `<div class="bracket-section-title">📊 Fase de Grupos</div><div class="grid-2">`;
+        state.groups.forEach((g, idx) => {
+          const rows = computeGroupStandings(idx);
+          html += `
+            <div class="round-col" style="max-width:100%;">
+              <div class="round-head">
+                <span class="round-name">${escapeHtml(g.name)}</span>
+                <span class="format-tag">Top 2 Avançam</span>
+              </div>
+              <table class="group-table">
+                <thead>
+                  <tr><th>Competidor</th><th>P</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr>
+                </thead>
+                <tbody>
+                  ${rows.map((r, rIdx) => `
+                    <tr class="${rIdx < 2 ? 'qualify' : ''}">
+                      <td>${rIdx + 1}. ${escapeHtml(getPlayerName(r.playerId))}</td>
+                      <td><strong>${r.pts}</strong></td>
+                      <td>${r.w}</td>
+                      <td>${r.d}</td>
+                      <td>${r.l}</td>
+                      <td>${r.gd}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        });
+        html += `</div>`;
+
+        const groupMatches = state.matches.filter((m) => m.bracket === 'group');
+        html += `<div class="rounds-scroller" style="margin-top:10px;">`;
+        html += renderRoundColumn('Partidas dos Grupos', groupMatches, isAdminMode, 'group', 1, 1);
+        html += `</div>`;
+      }
+
+      const winnersMatches = state.matches.filter((m) => m.bracket === 'winners');
+      if (winnersMatches.length > 0) {
+        const wRounds = winnersMatches[0].totalRounds;
+        html += `<div class="bracket-section-title">⚔️ ${state.format === 'double' ? 'Chave dos Campeões (Winners)' : 'Confrontos'}</div>`;
+        html += `<div class="rounds-scroller">`;
+        for (let r = 1; r <= wRounds; r++) {
+          const rMatches = winnersMatches.filter((m) => m.round === r);
+          html += renderRoundColumn(getRoundTitle(r, wRounds, 'winners'), rMatches, isAdminMode, 'winners', r, wRounds);
+        }
+        const thirdM = state.matches.filter((m) => m.bracket === 'third');
+        if (thirdM.length > 0) {
+          html += renderRoundColumn('Disputa de 3º Lugar', thirdM, isAdminMode, 'third', wRounds, wRounds);
+        }
+        html += `</div>`;
+      }
+
+      const losersMatches = state.matches.filter((m) => m.bracket === 'losers');
+      if (losersMatches.length > 0) {
+        const lRounds = losersMatches[0].totalRounds;
+        html += `<div class="bracket-section-title losers">🔥 Chave dos Perdedores (Losers)</div>`;
+        html += `<div class="rounds-scroller">`;
+        for (let r = 1; r <= lRounds; r++) {
+          const rMatches = losersMatches.filter((m) => m.round === r);
+          html += renderRoundColumn(getRoundTitle(r, lRounds, 'losers'), rMatches, isAdminMode, 'losers', r, lRounds);
+        }
+        html += `</div>`;
+      }
+
+      const grandMatches = state.matches.filter((m) => (m.bracket === 'grand' || m.bracket === 'grand_reset') && !m.hiddenUntilReset);
+      if (grandMatches.length > 0) {
+        html += `<div class="bracket-section-title grand">👑 Grand Final</div>`;
+        html += `<div class="rounds-scroller">`;
+        html += renderRoundColumn('Decisão do Título', grandMatches, isAdminMode, 'grand', 1, 1);
+        html += `</div>`;
+      }
+
+      return html;
+    }
+
+    function renderRoundColumn(title, matches, isAdminMode, bracketType, roundIdx, totalRounds) {
+      const fmt = getRoundFormatLabel(roundIdx, totalRounds, bracketType);
+      return `
+        <div class="round-col">
+          <div class="round-head">
+            <span class="round-name">${escapeHtml(title)}</span>
+            <span class="format-tag ${fmt.isMd3 ? 'md3' : ''}">${fmt.text}</span>
+          </div>
+          ${matches.map((m) => renderMatchCard(m, isAdminMode, fmt)).join('')}
+        </div>
+      `;
+    }
+
+    function renderMatchCard(m, isAdminMode, fmt) {
+      const isLive = state.liveCall && state.liveCall.matchId === m.id;
+      const pAName = getPlayerName(m.pA);
+      const pBName = getPlayerName(m.pB);
+      const pABye = !m.pA;
+      const pBBye = !m.pB;
+      const isByeMatch = (pABye || pBBye) && (m.pA !== 'TBD' && m.pB !== 'TBD');
+      const isReadyMatch = !pABye && !pBBye && m.pA !== 'TBD' && m.pB !== 'TBD';
+
+      const supportsPen = matchSupportsPenalties(m);
+      const isTiedScore = isReadyMatch && m.scoreA === m.scoreB;
+      const showPenaltyEditor = isAdminMode && supportsPen && (isTiedScore || m.hasPenalties);
+      const showPenaltyResult = supportsPen && m.completed && m.hasPenalties;
+
+      return `
+        <div class="match-card ${isLive ? 'live-call' : ''} ${m.completed ? 'done' : ''}">
+          <div class="match-top">
+            <span>${escapeHtml(m.title)}</span>
+            <span style="color:${fmt.isMd3 ? 'var(--gold)' : 'var(--cyan)'}; font-weight:700;">${isByeMatch ? 'Avanço BYE' : fmt.text}</span>
+          </div>
+
+          <div class="match-row ${m.winnerId === m.pA && m.pA ? 'winner' : ''} ${pABye ? 'bye' : ''}">
+            <span class="p-label">${escapeHtml(pAName)}</span>
+            <div class="score-group">
+              ${showPenaltyResult ? `<span class="pen-badge">Pên: ${m.penA || 0}</span>` : ''}
+              ${isAdminMode && isReadyMatch
+                ? `<input class="score-input" type="number" min="0" value="${m.scoreA}" onchange="updateMatchScore('${m.id}','A',this.value)" />`
+                : `<span class="score-val">${isByeMatch ? (m.winnerId === m.pA ? 'W' : '—') : m.scoreA}</span>`}
+            </div>
+          </div>
+
+          <div class="match-row ${m.winnerId === m.pB && m.pB ? 'winner' : ''} ${pBBye ? 'bye' : ''}">
+            <span class="p-label">${escapeHtml(pBName)}</span>
+            <div class="score-group">
+              ${showPenaltyResult ? `<span class="pen-badge">Pên: ${m.penB || 0}</span>` : ''}
+              ${isAdminMode && isReadyMatch
+                ? `<input class="score-input" type="number" min="0" value="${m.scoreB}" onchange="updateMatchScore('${m.id}','B',this.value)" />`
+                : `<span class="score-val">${isByeMatch ? (m.winnerId === m.pB ? 'W' : '—') : m.scoreB}</span>`}
+            </div>
+          </div>
+
+          ${showPenaltyEditor ? `
+            <div class="penalty-box">
+              <div class="penalty-title">⚽ Disputa de Pênaltis (Empate no Jogo)</div>
+              <div class="penalty-grid">
+                <div class="penalty-field">
+                  <span>${escapeHtml(pAName)}</span>
+                  <input class="score-input" type="number" min="0" value="${m.penA || 0}" onchange="updateMatchPenalty('${m.id}','A',this.value)" />
+                </div>
+                <div class="penalty-field">
+                  <span>${escapeHtml(pBName)}</span>
+                  <input class="score-input" type="number" min="0" value="${m.penB || 0}" onchange="updateMatchPenalty('${m.id}','B',this.value)" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${isAdminMode && isReadyMatch ? `
+            <div class="match-actions">
+              <button type="button" class="btn btn-gold btn-sm" onclick="callMatchToArena('${m.id}')">📢 Chamar</button>
+              <button type="button" class="btn btn-cyan btn-sm" onclick="confirmMatchResult('${m.id}')">${m.completed ? 'Atualizar' : 'Salvar Placar'}</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAdminFields() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+
+      setVal('admNameInput', adminAuth.name || '');
+      setVal('firebaseDbUrl', cloudCfg.dbUrl || '');
+      setVal('firebaseRoomId', cloudCfg.roomId || 'mara-arena-1');
+
+      setVal('admGameName', state.gameName);
+      setVal('admPlatformSelect', state.platform);
+      const wrap = document.getElementById('customPlatformWrap');
+      if (wrap) wrap.classList.toggle('hidden', state.platform !== 'Outra');
+      setVal('admCustomPlatform', state.customPlatform || '');
+      setVal('admEventMode', state.eventMode);
+      setVal('admFormatSelect', state.format);
+      const thirdChk = document.getElementById('admThirdPlace');
+      if (thirdChk) thirdChk.checked = !!state.thirdPlace;
+      setVal('admRulesText', state.rules);
+
+      setVal('calcHours', state.hours);
+      setVal('calcStations', state.stations);
+      setVal('calcMinutes', state.minutes);
+
+      const lockBtn = document.getElementById('toggleRegBtn');
+      if (lockBtn) lockBtn.textContent = state.registrationLocked ? 'Reabrir Inscrições' : 'Bloquear Inscrições';
+    }
+
+    /* REAL QR CODE GENERATOR (QRCODEJS + RESILIENT FALLBACK) */
+    function getCompetitorShareUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const params = new URLSearchParams();
+      params.set('view', 'player');
+      if (cloudCfg.connected && cloudCfg.dbUrl) {
+        params.set('db', cloudCfg.dbUrl);
+        params.set('room', cloudCfg.roomId);
+      }
+      return `${base}?${params.toString()}`;
+    }
+
+    function renderQrIntoElement(containerEl, url, size) {
+      if (!containerEl) return;
+      containerEl.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(containerEl, {
+            text: url,
+            width: size,
+            height: size,
+            colorDark: '#090d16',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) {}
+      }
+      containerEl.innerHTML = `<div style="padding:12px; font-size:11px; color:#090d16; font-weight:700; text-align:center;">Use o botão Copiar Link abaixo</div>`;
+    }
+
+    function renderQrCodes() {
+      const shareUrl = getCompetitorShareUrl();
+      const telaoQr = document.getElementById('telaoQrContainer');
+      const modalQr = document.getElementById('modalQrContainer');
+
+      renderQrIntoElement(telaoQr, shareUrl, 180);
+      renderQrIntoElement(modalQr, shareUrl, 190);
+
+      const roomLbl = document.getElementById('telaoRoomLabel');
+      if (roomLbl) roomLbl.textContent = cloudCfg.connected ? `Sala: ${cloudCfg.roomId}` : 'Modo Local';
+
+      const telaoPreview = document.getElementById('telaoUrlPreview');
+      const modalPreview = document.getElementById('modalUrlPreview');
+      if (telaoPreview) telaoPreview.textContent = shareUrl;
+      if (modalPreview) modalPreview.textContent = shareUrl;
+
+      const isLocalFile = shareUrl.startsWith('file://') || shareUrl.startsWith('about:') || shareUrl.startsWith('blob:');
+      const warnEl = document.getElementById('localUrlWarning');
+      if (warnEl) warnEl.classList.toggle('hidden', !isLocalFile);
+    }
+
+    function openQrModal() {
+      renderQrCodes();
+      const modal = document.getElementById('qrModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function copyPlayerLink() {
+      const url = getCompetitorShareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Link do competidor copiado!');
+        }).catch(() => {
+          fallbackCopyText(url);
+        });
+      } else {
+        fallbackCopyText(url);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link do competidor copiado!');
+      } catch (e) {
+        showToast('Copie o link exibido abaixo do QR Code.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      if (state.started && state.matches.length > 0) {
+        propagateByes();
+      }
+      renderHeaderAndFooter();
+      renderPlayerPills();
+      renderGamePresets();
+      renderAdminFields();
+      recalcCapacity(false);
+      renderPlayersDirectory();
+      renderQrCodes();
+
+      const pArea = document.getElementById('playerBracketArea');
+      const aArea = document.getElementById('adminBracketArea');
+      const tArea = document.getElementById('telaoBracketArea');
+
+      if (pArea) pArea.innerHTML = renderBracketHTML(false);
+      if (aArea) aArea.innerHTML = renderBracketHTML(true);
+      if (tArea) tArea.innerHTML = renderBracketHTML(false);
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        state = sanitizeState(JSON.parse(e.newValue));
+        renderAll();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('adminAuthModal');
+        closeModal('qrModal');
+      }
+    });
+
+    function bootstrapApp() {
+      loadLocalData();
+      switchView(currentView);
+      startCloudPolling();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
